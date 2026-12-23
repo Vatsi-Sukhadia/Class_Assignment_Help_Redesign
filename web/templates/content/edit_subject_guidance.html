@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Edit Subject Guidance</h2>
+    <hr>
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Subject</label>
+                <input type="text"
+                       name="subject"
+                       class="form-control"
+                       value="{{ item.subject }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Topic</label>
+                <input type="text"
+                       name="topic"
+                       class="form-control"
+                       value="{{ item.topic }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Difficulty</label>
+                <input type="text"
+                       name="difficulty"
+                       class="form-control"
+                       value="{{ item.difficulty }}"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Update Guidance
+            </button>
+
+            <a href="{% url 'subject_guidance' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
