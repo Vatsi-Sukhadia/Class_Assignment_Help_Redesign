@@ -10,45 +10,21 @@
     <div class="card shadow p-4">
 
         <form method="POST">
-            {% csrf_token %}
 
-            <div class="mb-3">
-                <label class="form-label">Subject</label>
-                <input type="text"
-                       name="subject"
-                       class="form-control"
-                       value="{{ item.subject }}"
-                       required>
-            </div>
+    {% csrf_token %}
 
-            <div class="mb-3">
-                <label class="form-label">Topic</label>
-                <input type="text"
-                       name="topic"
-                       class="form-control"
-                       value="{{ item.topic }}"
-                       required>
-            </div>
+    {{ form.as_p }}
 
-            <div class="mb-3">
-                <label class="form-label">Difficulty</label>
-                <input type="text"
-                       name="difficulty"
-                       class="form-control"
-                       value="{{ item.difficulty }}"
-                       required>
-            </div>
+    <button type="submit" class="btn btn-success">
+        Update Guidance
+    </button>
 
-            <button type="submit" class="btn btn-primary">
-                Update Guidance
-            </button>
+    <a href="{% url 'subject_guidance' %}"
+       class="btn btn-secondary">
+        Cancel
+    </a>
 
-            <a href="{% url 'subject_guidance' %}"
-               class="btn btn-secondary">
-                Cancel
-            </a>
-
-        </form>
+</form>
 
     </div>
 

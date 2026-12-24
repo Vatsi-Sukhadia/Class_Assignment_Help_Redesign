@@ -9,19 +9,44 @@ from django.contrib import messages
 from apps.content.forms import StudyNoteForm
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
+from django.db import transaction
+from .models import StudentProfile
 
 def register(request):
+
     if request.method == 'POST':
+
         form = RegisterForm(request.POST)
 
         if form.is_valid():
-            form.save()
+
+            with transaction.atomic():
+
+                user = form.save()
+
+                StudentProfile.objects.create(
+                    user=user,
+                    contact_number=form.cleaned_data[
+                        'contact_number'
+                    ]
+                )
+
+            messages.success(
+                request,
+                "Registration successful! Please log in."
+            )
+
             return redirect('student_login')
 
     else:
         form = RegisterForm()
 
-    return render(request, 'accounts/register.html', {'form': form})
+    return render(
+        request,
+        'accounts/register.html',
+        {'form': form}
+    )
+
 
 @login_required(login_url='student_login')
 def dashboard(request):
@@ -45,7 +70,7 @@ def admin_students(request):
     students = User.objects.filter(
         is_staff=False,
         is_superuser=False
-    ).order_by('username')
+    ).select_related('student_profile').order_by('username')
 
     return render(
         request,

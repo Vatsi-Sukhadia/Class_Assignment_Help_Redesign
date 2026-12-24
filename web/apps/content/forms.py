@@ -3,6 +3,7 @@ from .models import AssignmentRequest
 from .models import ProjectRequest
 from .models import StudyNote
 from .models import ExamPreparation
+from .models import SubjectGuidance
 from django.utils import timezone
 
 
@@ -188,3 +189,41 @@ class ExamPreparationForm(forms.ModelForm):
             )
 
         return exam_date
+
+
+class SubjectGuidanceForm(forms.ModelForm):
+
+    class Meta:
+
+        model = SubjectGuidance
+
+        fields = [
+            'subject',
+            'topic',
+            'difficulty'
+        ]
+
+        widgets = {
+
+            'subject': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Enter subject name'
+                }
+            ),
+
+            'topic': forms.TextInput(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Enter topic name'
+                }
+            ),
+
+            'difficulty': forms.Textarea(
+                attrs={
+                    'class': 'form-control',
+                    'placeholder': 'Describe your difficulty',
+                    'rows': 4
+                }
+            )
+        }
