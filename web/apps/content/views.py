@@ -12,6 +12,7 @@ from .models import ExamPreparation
 from datetime import date, timedelta
 from .models import SubjectGuidance
 from .forms import ExamPreparationForm
+from .forms import SubjectGuidanceForm
 from django.utils import timezone
 
 def home(request):
@@ -271,39 +272,47 @@ def delete_study_plan(request, pk):
     return redirect('exam_preparation')
 
 
-@login_required
+@login_required(login_url='student_login')
 def subject_guidance(request):
 
-    if request.method == "POST":
+    form = SubjectGuidanceForm(
+        request.POST if request.method == 'POST'
+        else None
+    )
 
-        subject = request.POST.get("subject")
-        topic = request.POST.get("topic")
-        difficulty = request.POST.get("difficulty")
+    if request.method == 'POST' and form.is_valid():
 
-        guidance = f"Focus on the basics of {topic} in {subject}. Practice regularly and revise important concepts."
+        item = form.save(commit=False)
 
-        SubjectGuidance.objects.create(
-            student=request.user,
-            subject=subject,
-            topic=topic,
-            difficulty=difficulty,
-            guidance=guidance
+        item.student = request.user
+
+        item.guidance = (
+            f"Focus on the basics of {item.topic} "
+            f"in {item.subject}. Practice regularly "
+            f"and revise important concepts."
         )
 
-        messages.success(request, "Subject guidance generated successfully!")
+        item.save()
 
-        return redirect("subject_guidance")
+        messages.success(
+            request,
+            "Subject guidance generated successfully!"
+        )
+
+        return redirect('subject_guidance')
 
     guidance_list = SubjectGuidance.objects.filter(
         student=request.user
-    ).order_by("-created_at")
+    ).order_by('-created_at')
 
     return render(
         request,
-        "content/subject_guidance.html",
-        {"guidance_list": guidance_list}
+        'content/subject_guidance.html',
+        {
+            'form': form,
+            'guidance_list': guidance_list
+        }
     )
-
 
 @login_required(login_url='student_login')
 def edit_subject_guidance(request, pk):
@@ -314,16 +323,20 @@ def edit_subject_guidance(request, pk):
         student=request.user
     )
 
-    if request.method == "POST":
+    form = SubjectGuidanceForm(
+        request.POST if request.method == 'POST'
+        else None,
+        instance=item
+    )
 
-        item.subject = request.POST.get('subject')
-        item.topic = request.POST.get('topic')
-        item.difficulty = request.POST.get('difficulty')
+    if request.method == 'POST' and form.is_valid():
+
+        item = form.save(commit=False)
 
         item.guidance = (
-            f"Focus on the basics of {item.topic} in "
-            f"{item.subject}. Practice regularly and "
-            f"revise important concepts."
+            f"Focus on the basics of {item.topic} "
+            f"in {item.subject}. Practice regularly "
+            f"and revise important concepts."
         )
 
         item.save()
@@ -338,9 +351,11 @@ def edit_subject_guidance(request, pk):
     return render(
         request,
         'content/edit_subject_guidance.html',
-        {'item': item}
+        {
+            'form': form,
+            'item': item
+        }
     )
-
 
 @login_required(login_url='student_login')
 def delete_subject_guidance(request, pk):

@@ -21,40 +21,15 @@
 
         <form method="POST">
 
-            {% csrf_token %}
+    {% csrf_token %}
 
-            <div class="mb-3">
-                <label class="form-label">Subject</label>
-                <input type="text"
-                       name="subject"
-                       class="form-control"
-                       placeholder="Enter subject name"
-                       required>
-            </div>
+    {{ form.as_p }}
 
-            <div class="mb-3">
-                <label class="form-label">Topic</label>
-                <input type="text"
-                       name="topic"
-                       class="form-control"
-                       placeholder="Enter topic name"
-                       required>
-            </div>
+    <button type="submit" class="btn btn-primary">
+        Generate Guidance
+    </button>
 
-            <div class="mb-3">
-                <label class="form-label">Difficulty</label>
-                <textarea name="difficulty"
-                          class="form-control"
-                          rows="3"
-                          placeholder="Describe your difficulty"
-                          required></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Generate Guidance
-            </button>
-
-        </form>
+</form>
 
     </div>
 

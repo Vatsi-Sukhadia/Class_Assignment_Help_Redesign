@@ -50,61 +50,67 @@
 
                 <table class="table table-bordered table-striped align-middle">
 
-                    <thead class="table-primary">
-                        <tr>
-                            <th>Sr. No.</th>
-                            <th>Username</th>
-                            <th>Email Address</th>
-                            <th>Registered Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
+    <thead class="table-primary">
+        <tr>
+            <th>Sr. No.</th>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Contact Number</th>
+            <th>Date Joined</th>
+            <th>Status</th>
+        </tr>
+    </thead>
 
-                    <tbody>
+    <tbody>
 
-                        {% for student in students %}
+        {% for student in students %}
 
-                        <tr>
-                            <td>{{ forloop.counter }}</td>
+        <tr>
+            <td>{{ forloop.counter }}</td>
 
-                            <td>{{ student.username }}</td>
+            <td>{{ student.username }}</td>
 
-                            <td>{{ student.email }}</td>
+            <td>
+                {{ student.get_full_name|default:"Not provided" }}
+            </td>
 
-                            <td>
-                                {{ student.date_joined|date:"d M Y" }}
-                            </td>
+            <td>{{ student.email }}</td>
 
-                            <td>
-                                {% if student.is_active %}
+            <td>
+                {{ student.student_profile.contact_number|default:"Not provided" }}
+            </td>
 
-                                    <span class="badge bg-success">
-                                        Active
-                                    </span>
+            <td>
+                {{ student.date_joined|date:"d M Y" }}
+            </td>
 
-                                {% else %}
+            <td>
+                {% if student.is_active %}
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+                {% else %}
+                    <span class="badge bg-danger">
+                        Inactive
+                    </span>
+                {% endif %}
+            </td>
+        </tr>
 
-                                    <span class="badge bg-danger">
-                                        Inactive
-                                    </span>
+        {% empty %}
 
-                                {% endif %}
-                            </td>
-                        </tr>
+        <tr>
+            <td colspan="7" class="text-center">
+                No students registered yet.
+            </td>
+        </tr>
 
-                        {% empty %}
+        {% endfor %}
 
-                        <tr>
-                            <td colspan="5" class="text-center">
-                                No students registered yet.
-                            </td>
-                        </tr>
+    </tbody>
 
-                        {% endfor %}
-
-                    </tbody>
-
-                </table>
+</table>
 
             </div>
 
