@@ -1,116 +1,438 @@
+{% extends 'public/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>Class Assignment Help</title>
+{% block title %}
+Home | Class Assignment Help
+{% endblock %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+{% block content %}
 
-    <link rel="stylesheet"
-          href="{% static 'css/style.css' %}">
-</head>
+<!-- Homepage Banner -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
 
-<body>
+            <!-- Banner Content -->
+            <div class="col-lg-6 hero-copy">
 
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-dark bg-dark">
+                <h1>Welcome to Class Assignment Help</h1>
+
+                <p>
+                    Learn with confidence through assignment guidance,
+                    project support, study notes and exam preparation.
+                </p>
+
+                <div class="d-flex flex-wrap
+                            justify-content-center
+                            justify-content-lg-start gap-3">
+
+                    <a href="#services"
+                       class="btn btn-warning btn-lg">
+                        Explore Services
+                    </a>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'student_dashboard' %}"
+                           class="btn btn-outline-light btn-lg">
+                            Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'register' %}"
+                           class="btn btn-outline-light btn-lg">
+                            Get Started
+                        </a>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <!-- Banner Image -->
+            <div class="col-lg-6">
+
+                <img src="{% static 'images/hero-study.png' %}"
+                     alt="Student studying with a laptop and books"
+                     class="img-fluid hero-image">
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Website Introduction -->
+
+<section class="py-5 bg-white" id="about">
     <div class="container">
 
-        <a class="navbar-brand" href="/">
-            Class Assignment Help
-        </a>
+        <div class="row justify-content-center">
+            <div class="col-lg-9 text-center">
 
-        <div class="d-flex flex-wrap align-items-center gap-2 ms-md-auto">
-            <a href="#services" 
-                class="btn btn-outline-light">
-                Services
-            </a>
+                <h2 class="mb-4">
+                    About Class Assignment Help
+                </h2>
 
-            <a href="{% url 'student_login' %}" 
-               class="btn btn-outline-light">
-                Login
-            </a>
+                <p class="lead">
+                    Class Assignment Help is an educational
+                    support platform designed to help students
+                    understand academic concepts and improve
+                    their learning experience.
+                </p>
 
-            <a href="{% url 'register' %}" 
-               class="btn btn-outline-light">
-                Register
-            </a>
+                <p class="text-secondary">
+                    Students can access assignment guidance,
+                    project assistance, study notes, exam
+                    preparation tools and subject guidance
+                    through a single platform.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Services Section -->
+
+{% include 'public/includes/services_section.html' with standalone=False %}
+
+
+<!-- Benefits Section -->
+
+<section class="benefits-section py-5 bg-white" id="benefits">
+    <div class="container">
+
+        <h2 class="text-center mb-3">
+            Why Choose Us?
+        </h2>
+
+        <p class="text-center text-secondary mb-5">
+            Discover how our platform supports your learning journey.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="benefit-card">
+
+                    <h4>Academic Guidance</h4>
+
+                    <p>
+                        Understand challenging concepts and
+                        develop your academic knowledge.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="benefit-card">
+
+                    <h4>Easy Requests</h4>
+
+                    <p>
+                        Submit your assignment and project
+                        requirements through simple online forms.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="benefit-card">
+
+                    <h4>Learning Resources</h4>
+
+                    <p>
+                        Access study notes, study plans and
+                        subject guidance in one place.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="benefit-card">
+
+                    <h4>Request Tracking</h4>
+
+                    <p>
+                        View your submitted requests and
+                        check their current status.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- How It Works Section -->
+
+<section class="process-section py-5" id="how-it-works">
+    <div class="container">
+
+        <h2 class="text-center mb-3">
+            How It Works
+        </h2>
+
+        <p class="text-center text-secondary mb-5">
+            Get academic support in a few simple steps.
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="process-card">
+
+                    <div class="step-number">1</div>
+
+                    <h4>Create an Account</h4>
+
+                    <p>
+                        Register or log in to access
+                        your student account.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="process-card">
+
+                    <div class="step-number">2</div>
+
+                    <h4>Choose a Service</h4>
+
+                    <p>
+                        Select the academic support
+                        service that you need.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="process-card">
+
+                    <div class="step-number">3</div>
+
+                    <h4>Submit Requirements</h4>
+
+                    <p>
+                        Provide your assignment or
+                        project details when requesting guidance.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="process-card">
+
+                    <div class="step-number">4</div>
+
+                    <h4>Track Your Request</h4>
+
+                    <p>
+                        Monitor the status of your
+                        requests through your student account.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'assignment_help' %}"
+                   class="btn btn-primary btn-lg">
+                    Submit a Request
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}"
+                   class="btn btn-primary btn-lg">
+                    Get Started
+                </a>
+
+            {% endif %}
 
         </div>
 
     </div>
-</nav>
+</section>
 
-    <!-- Homepage Banner -->
-    <section class="hero">
-        <h1>Welcome to Class Assignment Help</h1>
+<!-- Pricing Call-to-Action -->
 
-        <p>
-            Your platform for academic support
-            and assignment assistance.
+<section class="py-5 text-white text-center"
+         style="background-color: #123b70;"
+         id="pricing">
+
+    <div class="container">
+
+        <h2 class="mb-3">
+            Explore Our Service Pricing
+        </h2>
+
+        <p class="mb-4">
+            View pricing information for assignment guidance,
+            project support and other learning services.
         </p>
 
-        <a href="#services" class="btn btn-warning btn-lg">
-            Explore Services
+        <a href="{% url 'pricing' %}"
+           class="btn btn-warning btn-lg">
+            View Pricing
         </a>
-    </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="container">
+    </div>
 
-            <h2 class="text-center mb-4">Our Services</h2>
+</section>
 
-            <div class="row g-4">
+<!-- Frequently Asked Questions Section -->
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="service-card">
-                        <h3>Assignment Help</h3>
-                        <p>Guidance to understand and complete assignments.</p>
-                    </div>
-                </div>
+<section class="py-5 bg-white" id="faq">
+    <div class="container">
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="service-card">
-                        <h3>Project Help</h3>
-                        <p>Support with project planning and development.</p>
-                    </div>
-                </div>
+        <h2 class="text-center mb-3">
+            Frequently Asked Questions
+        </h2>
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="service-card">
-                        <h3>Study Notes</h3>
-                        <p>Helpful notes for different subjects.</p>
-                    </div>
-                </div>
+        <p class="text-center text-secondary mb-5">
+            Find answers to common questions about our platform.
+        </p>
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="service-card">
-                        <h3>Exam Preparation</h3>
-                        <p>Prepare for exams with revision materials.</p>
-                    </div>
-                </div>
+        <div class="row justify-content-center">
 
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="service-card">
-                        <h3>Subject Guidance</h3>
-                        <p>Understand difficult concepts.</p>
-                    </div>
-                </div>
+            <div class="col-12 col-lg-9">
+
+                <!-- Question 1 -->
+
+                <details class="faq-item">
+
+                    <summary>
+                        What services does Class Assignment Help provide?
+                    </summary>
+
+                    <p>
+                        We provide assignment guidance, project
+                        support, study notes, exam preparation
+                        and subject guidance.
+                    </p>
+
+                </details>
+
+
+                <!-- Question 2 -->
+
+                <details class="faq-item">
+
+                    <summary>
+                        How do I create a student account?
+                    </summary>
+
+                    <p>
+                        Click the
+                        <a href="{% url 'register' %}">Register</a>
+                        button and complete the student
+                        registration form.
+                    </p>
+
+                </details>
+
+
+                <!-- Question 3 -->
+
+                <details class="faq-item">
+
+                    <summary>
+                        How can I submit an assignment request?
+                    </summary>
+
+                    <p>
+                        Log in to your student account, open
+                        <a href="{% url 'assignment_help' %}">
+                            Assignment Help
+                        </a>
+                        and complete the request form.
+                    </p>
+
+                </details>
+
+
+                <!-- Question 4 -->
+
+                <details class="faq-item">
+
+                    <summary>
+                        How can I track my submitted requests?
+                    </summary>
+
+                    <p>
+                        Log in to your account and visit
+                        <a href="{% url 'my_requests' %}">
+                            My Requests
+                        </a>
+                        to check the status of your submitted
+                        assignment and project requests.
+                    </p>
+
+                </details>
+
+
+                <!-- Question 5 -->
+
+                <details class="faq-item">
+
+                    <summary>
+                        Where can I check service pricing?
+                    </summary>
+
+                    <p>
+                        You can visit our
+                        <a href="{% url 'pricing' %}">Pricing page</a>
+                        for pricing information. Actual service
+                        prices have not been published yet.
+                    </p>
+
+                </details>
 
             </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; Class Assignment Help. All rights reserved.</p>
-    </footer>
+<!-- Contact Call-to-Action -->
 
-</body>
-</html>
+<section class="py-5 text-center"
+         style="background-color: #eef3f9;"
+         id="contact">
+
+    <div class="container">
+
+        <h2 class="mb-3">
+            Need Help with Your Studies?
+        </h2>
+
+        <p class="text-secondary mb-4">
+            Explore our academic support services,
+            request guidance and find contact information.
+        </p>
+
+        <a href="{% url 'contact' %}"
+           class="btn btn-primary btn-lg">
+            Contact Us
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

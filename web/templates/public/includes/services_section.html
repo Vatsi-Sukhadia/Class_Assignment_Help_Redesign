@@ -1,0 +1,124 @@
+<section class="services" id="services">
+    <div class="container">
+
+        {% if standalone %}
+            <h1 class="text-center mb-3">Our Services</h1>
+        {% else %}
+            <h2 class="text-center mb-3">Our Services</h2>
+        {% endif %}
+
+        <p class="text-center text-secondary mb-5">
+            Explore academic support services designed
+            to help you achieve your learning goals.
+        </p>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Assignment Help -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="service-card d-flex flex-column">
+
+                    <h3>Assignment Help</h3>
+
+                    <p>
+                        Get guidance to understand assignment
+                        requirements and develop your own solutions.
+                    </p>
+
+                    <a href="{% url 'assignment_help' %}"
+                       class="btn btn-primary mt-auto">
+                        Request Guidance
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Project Help -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="service-card d-flex flex-column">
+
+                    <h3>Project Help</h3>
+
+                    <p>
+                        Receive support with project planning,
+                        development and understanding technical concepts.
+                    </p>
+
+                    <a href="{% url 'project_help' %}"
+                       class="btn btn-primary mt-auto">
+                        Get Project Support
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Study Notes -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="service-card d-flex flex-column">
+
+                    <h3>Study Notes</h3>
+
+                    <p>
+                        Access helpful study notes and learning
+                        resources for different subjects.
+                    </p>
+
+                    <a href="{% url 'study_notes' %}"
+                       class="btn btn-primary mt-auto">
+                        View Notes
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Exam Preparation -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="service-card d-flex flex-column">
+
+                    <h3>Exam Preparation</h3>
+
+                    <p>
+                        Organize your exam preparation with
+                        personalized study plans and revision guidance.
+                    </p>
+
+                    <a href="{% url 'exam_preparation' %}"
+                       class="btn btn-primary mt-auto">
+                        Prepare for Exams
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- Subject Guidance -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="service-card d-flex flex-column">
+
+                    <h3>Subject Guidance</h3>
+
+                    <p>
+                        Understand difficult topics and strengthen
+                        your knowledge of academic concepts.
+                    </p>
+
+                    <a href="{% url 'subject_guidance' %}"
+                       class="btn btn-primary mt-auto">
+                        Get Guidance
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>

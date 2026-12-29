@@ -18,6 +18,17 @@ from django.utils import timezone
 def home(request):
     return render(request, 'home.html')
 
+def pricing(request):
+    return render(request, 'public/pricing.html')
+
+
+
+def contact(request):
+    return render(request, 'public/contact.html')
+
+def services(request):
+    return render(request, 'public/services.html')
+
 
 @login_required(login_url='student_login')
 def assignment_help(request):

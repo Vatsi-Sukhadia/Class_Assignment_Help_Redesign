@@ -60,3 +60,31 @@ class RegisterForm(UserCreationForm):
                 'class': 'form-control',
                 'placeholder': placeholder
             })
+
+    # Contact Number Validation
+    def clean_contact_number(self):
+
+        contact_number = self.cleaned_data['contact_number'].strip()
+
+        if (
+            len(contact_number) != 10
+            or not contact_number.isascii()
+            or not contact_number.isdigit()
+        ):
+            raise forms.ValidationError(
+                "Contact number must contain exactly 10 digits."
+            )
+
+        return contact_number
+
+    # Duplicate Email Validation
+    def clean_email(self):
+
+        email = self.cleaned_data['email'].strip()
+
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                "This email address is already registered."
+            )
+
+        return email

@@ -1,0 +1,111 @@
+{% extends 'public/base.html' %}
+
+{% block title %}
+Contact Us | Class Assignment Help
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <h1 class="text-center mb-3">
+            Contact Us
+        </h1>
+
+        <p class="text-center text-secondary mb-5">
+            Find out how to get academic support
+            through Class Assignment Help.
+        </p>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Contact Information -->
+
+            <div class="col-12 col-lg-5">
+                <div class="service-card">
+
+                    <h3 class="text-primary mb-4">
+                        Contact Information
+                    </h3>
+
+                    <p>
+                        <strong>Website:</strong>
+                        Class Assignment Help
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        To be announced
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        To be announced
+                    </p>
+
+                    <div class="alert alert-info mb-0">
+                        Official contact details have not
+                        been published yet.
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Student Support -->
+
+            <div class="col-12 col-lg-5">
+                <div class="service-card">
+
+                    <h3 class="text-primary mb-4">
+                        Academic Support
+                    </h3>
+
+                    <p>
+                        Need guidance with your assignment
+                        or academic project?
+                    </p>
+
+                    <p>
+                        Use our existing request forms to
+                        submit your learning requirements.
+                    </p>
+
+                    <div class="d-grid gap-3">
+
+                        <a href="{% url 'assignment_help' %}"
+                           class="btn btn-primary">
+                            Request Assignment Guidance
+                        </a>
+
+                        <a href="{% url 'project_help' %}"
+                           class="btn btn-outline-primary">
+                            Request Project Guidance
+                        </a>
+
+                        <a href="{% url 'home' %}#faq"
+                           class="btn btn-outline-secondary">
+                            View FAQs
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="{% url 'home' %}"
+               class="btn btn-secondary">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
