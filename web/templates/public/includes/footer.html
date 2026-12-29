@@ -1,0 +1,51 @@
+<footer class="mt-auto">
+    <div class="container">
+
+        <h5>Class Assignment Help</h5>
+
+        <p>
+            Academic guidance and learning support for students.
+        </p>
+
+        <div class="d-flex flex-wrap
+                    justify-content-center gap-3 mb-3">
+
+            <a class="link-light"
+               href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a class="link-light"
+               href="{% url 'home' %}#about">
+                About
+            </a>
+
+            <a class="link-light"
+               href="{% url 'services' %}">
+                Services
+            </a>
+
+            <a class="link-light"
+               href="{% url 'pricing' %}">
+                Pricing
+            </a>
+
+            <a class="link-light"
+               href="{% url 'home' %}#faq">
+                FAQ
+            </a>
+
+            <a class="link-light"
+               href="{% url 'contact' %}">
+                Contact
+            </a>
+
+        </div>
+
+        <p class="mb-0">
+            &copy; {% now "Y" %} Class Assignment Help.
+            All rights reserved.
+        </p>
+
+    </div>
+</footer>
