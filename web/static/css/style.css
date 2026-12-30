@@ -1,0 +1,296 @@
+/* General Website Styling */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Homepage Banner */
+
+.hero {
+    background: linear-gradient(
+        135deg, #123b70, #2479cc
+    );
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+/* Services Section */
+
+.services {
+    padding: 60px 20px;
+}
+
+.service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Footer Section */
+
+footer {
+    background-color: #123b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 767.98px) {
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .services {
+        padding: 40px 10px;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    .service-card h3 {
+        font-size: 22px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+
+}
+
+/* Benefits Section */
+
+.benefit-card {
+    background-color: #f4f6f9;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #2479cc;
+    text-align: center;
+    height: 100%;
+}
+
+.benefit-card h4 {
+    color: #123b70;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.benefit-card p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* How It Works Section */
+
+.process-section {
+    background-color: #eef3f9;
+}
+
+.process-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.step-number {
+    background-color: #123b70;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.process-card h4 {
+    color: #123b70;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.process-card p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Responsive Benefits and Process Sections */
+
+@media (max-width: 767.98px) {
+
+    .benefit-card,
+    .process-card {
+        padding: 20px;
+    }
+
+    .benefit-card h4,
+    .process-card h4 {
+        font-size: 20px;
+    }
+
+    .step-number {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+}
+
+/* Frequently Asked Questions Section */
+
+.faq-item {
+    background-color: #f4f6f9;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.faq-item summary {
+    font-size: 18px;
+    font-weight: 600;
+    color: #123b70;
+    cursor: pointer;
+}
+
+.faq-item[open] {
+    background-color: #eef3f9;
+    border-color: #2479cc;
+}
+
+.faq-item p {
+    margin-top: 15px;
+    margin-bottom: 0;
+    line-height: 1.7;
+    color: #555;
+}
+
+.faq-item a {
+    color: #0d6efd;
+}
+
+/* Mobile Responsive FAQ */
+
+@media (max-width: 767.98px) {
+
+    .faq-item {
+        padding: 15px;
+    }
+
+    .faq-item summary {
+        font-size: 16px;
+    }
+
+    .faq-item p {
+        font-size: 15px;
+    }
+
+}
+
+/* Homepage Banner Image */
+
+.hero-copy {
+    text-align: left;
+}
+
+.hero-image {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Website Logo */
+
+.website-logo {
+    object-fit: contain;
+}
+
+/* Navigation Link Styling */
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus {
+    color: #ffc107;
+}
+
+/* Responsive Banner Design */
+
+@media (max-width: 991.98px) {
+
+    .hero-copy {
+        text-align: center;
+    }
+
+    .hero-image {
+        max-width: 550px;
+    }
+}
+
+@media (max-width: 767.98px) {
+
+    .hero-image {
+        max-height: 240px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+    .website-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .navbar-brand {
+        font-size: 16px;
+    }
+}

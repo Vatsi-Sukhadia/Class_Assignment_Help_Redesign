@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Study Notes</h2>
+
+    <p class="text-center text-muted">
+        View and download study notes provided by the admin.
+    </p>
+
+    <div class="row">
+
+        {% for note in notes %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">
+                        {{ note.title }}
+                    </h4>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ note.subject }}
+                    </p>
+
+                    <p>
+                        {{ note.description }}
+                    </p>
+
+                    <a href="{{ note.notes_file.url }}"
+                       class="btn btn-primary"
+                       target="_blank">
+                        View Notes
+                    </a>
+
+                    <a href="{{ note.notes_file.url }}"
+                       class="btn btn-success"
+                       download>
+                        Download
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">
+            No study notes available.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

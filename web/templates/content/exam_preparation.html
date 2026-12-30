@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Preparation</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-primary text-center">
+            Exam Preparation
+        </h2>
+
+        {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{% if message.level_tag == 'error' %}danger{% else %}{{ message.level_tag }}{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+        <p class="text-center text-muted">
+            Prepare your study plan for examinations.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {% if form.errors %}
+               <div class="alert alert-danger">
+                   {% for field in form %}
+                        {% for error in field.errors %}
+                            <p class="mb-1">{{ error }}</p>
+                        {% endfor %}
+                   {% endfor %}
+                   {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+            <div class="mb-3">
+                <label class="form-label">Subject Name</label>
+                <input type="text" name="subject"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+    <label class="form-label">Exam Date</label>
+    <input type="date" name="exam_date"
+           class="form-control"
+           min="{{ min_exam_date|date:'Y-m-d' }}"
+           required>
+</div>
+
+            <div class="mb-3">
+                <label class="form-label">Exam Type</label>
+                <select name="exam_type" class="form-select" required>
+                    <option value="">Select Exam Type</option>
+                    <option value="Internal">Internal Exam</option>
+                    <option value="External">External Exam</option>
+                    <option value="Practical">Practical Exam</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Daily Study Hours</label>
+                <input type="number" name="study_hours"
+                       class="form-control" min="1" max="24" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Create Study Plan
+            </button>
+
+        </form>
+
+        <hr class="mt-4">
+
+<h3 class="text-primary mt-4">My Study Plans</h3>
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-primary">
+            <tr>
+                <th>Subject</th>
+                <th>Exam Date</th>
+                <th>Exam Type</th>
+                <th>Daily Study Hours</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for plan in materials %}
+
+            <tr>
+                <td>{{ plan.subject }}</td>
+                <td>{{ plan.exam_date }}</td>
+                <td>{{ plan.exam_type }}</td>
+                <td>{{ plan.study_hours }}</td>
+                <td>
+
+    <a href="{% url 'edit_study_plan' plan.id %}"
+       class="btn btn-warning btn-sm">
+        Edit
+    </a>
+
+    <form method="POST"
+          action="{% url 'delete_study_plan' plan.id %}"
+          style="display:inline;"
+          onsubmit="return confirm('Are you sure you want to delete this study plan?');">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="btn btn-danger btn-sm">
+            Delete
+        </button>
+
+    </form>
+
+</td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4" class="text-center">
+                    No study plans created yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<hr class="my-4">
+
+<h3 class="text-primary mt-4">Generated Study Timetable</h3>
+
+{% for item in study_timetable %}
+
+<div class="card shadow-sm p-3 mb-4">
+
+    <h5>{{ item.subject }}</h5>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-success">
+                <tr>
+                    <th>Study Date</th>
+                    <th>Daily Study Hours</th>
+                    <th>Activity</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for day in item.timetable %}
+                <tr>
+                    <td>{{ day.date|date:"d M Y" }}</td>
+                    <td>{{ day.hours }} Hours</td>
+                    <td>{{ day.activity }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% empty %}
+
+<p class="text-muted">
+    No timetable available. Please create a study plan with a future exam date.
+</p>
+
+{% endfor %}
+
+
+<a href="{% url 'student_dashboard' %}"
+   class="btn btn-secondary mt-3">
+    Back to Dashboard
+</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

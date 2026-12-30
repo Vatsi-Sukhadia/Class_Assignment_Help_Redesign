@@ -1,0 +1,148 @@
+{% extends 'public/base.html' %}
+
+{% block title %}Student Registration | Class Assignment Help{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-sm-11 col-md-9 col-lg-6">
+
+                <div class="card border-0 shadow rounded-4 p-4 p-md-5">
+
+                    <!-- Registration Heading -->
+                    <h1 class="h2 text-center text-primary fw-bold mb-3">
+                        Student Registration
+                    </h1>
+
+                    <p class="text-center text-muted mb-4">
+                        Create your student account to access
+                        academic guidance and learning resources.
+                    </p>
+
+                    <!-- Registration Form -->
+                    <form method="POST" novalidate>
+
+                        {% csrf_token %}
+
+                        <!-- General Form Errors -->
+                        {% if form.non_field_errors %}
+
+                            <div class="alert alert-danger" role="alert">
+
+                                {% for error in form.non_field_errors %}
+                                    <div>{{ error }}</div>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endif %}
+
+                        <!-- Hidden Form Fields -->
+                        {% for hidden in form.hidden_fields %}
+
+                            {{ hidden }}
+
+                            {% for error in hidden.errors %}
+                                <div class="alert alert-danger">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        {% endfor %}
+
+                        <!-- Registration Fields -->
+                        {% for field in form.visible_fields %}
+
+                            <div class="mb-3">
+
+                                <!-- Field Label -->
+                                <label class="form-label fw-semibold"
+                                       for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span class="text-danger">*</span>
+                                    {% endif %}
+
+                                </label>
+
+                                <!-- Form Input -->
+                                {{ field }}
+
+                                <!-- Field Help Text -->
+                                {% if field.help_text %}
+
+                                    <div class="form-text small">
+                                        {{ field.help_text|safe }}
+                                    </div>
+
+                                {% endif %}
+
+                                <!-- Field Validation Errors -->
+                                {% for error in field.errors %}
+
+                                    <div class="text-danger small mt-1">
+                                        {{ error }}
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        <!-- Registration Button -->
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-2 mt-3">
+
+                            Register
+
+                        </button>
+
+                    </form>
+
+                    <!-- Login Link -->
+                    <p class="text-center mt-4 mb-0">
+
+                        Already have an account?
+
+                        <a href="{% url 'student_login' %}"
+                           class="fw-semibold text-decoration-none">
+
+                            Login here
+
+                        </a>
+
+                    </p>
+
+                    <hr>
+
+                    <!-- Homepage Link -->
+                    <div class="text-center">
+
+                        <a href="{% url 'home' %}"
+                           class="text-secondary text-decoration-none">
+
+                            Back to Home
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'public/base.html' %}
+
+{% block title %}
+Pricing | Class Assignment Help
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <h1 class="text-center mb-3">
+            Service Pricing
+        </h1>
+
+        <p class="text-center text-secondary mb-5">
+            Explore pricing information for our
+            academic support services.
+        </p>
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-lg-9">
+
+                <div class="alert alert-info text-center">
+                    Service pricing details have not been
+                    published yet.
+                </div>
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered
+                                          align-middle mb-0">
+
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Service</th>
+                                        <th>Pricing</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>Assignment Help</td>
+                                        <td>To be announced</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Project Help</td>
+                                        <td>To be announced</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Study Notes</td>
+                                        <td>To be announced</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Exam Preparation</td>
+                                        <td>To be announced</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>Subject Guidance</td>
+                                        <td>To be announced</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="text-center mt-5">
+
+                    <h3>Need Academic Guidance?</h3>
+
+                    <p>
+                        Submit your learning support requirements
+                        through our existing request forms.
+                    </p>
+
+                    <div class="d-flex flex-wrap
+                                justify-content-center gap-3">
+
+                        <a href="{% url 'assignment_help' %}"
+                           class="btn btn-primary">
+                            Request Assignment Guidance
+                        </a>
+
+                        <a href="{% url 'project_help' %}"
+                           class="btn btn-outline-primary">
+                            Request Project Guidance
+                        </a>
+
+                        <a href="{% url 'home' %}"
+                           class="btn btn-secondary">
+                            Back to Home
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Edit Subject Guidance</h2>
+    <hr>
+
+    <div class="card shadow p-4">
+
+        <form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Update Guidance
+    </button>
+
+    <a href="{% url 'subject_guidance' %}"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+    </div>
+
+</div>
+
+{% endblock %}
